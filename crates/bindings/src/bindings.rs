@@ -1019,7 +1019,7 @@ pub const COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_SHARED_WORKER:
     COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS =
     COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS(2i32);
 pub const CORE_WEBVIEW_TARGET_PRODUCT_VERSION: windows_core::PCWSTR =
-    windows_core::w!("154.0.4258.31");
+    windows_core::w!("156.0.4314.35");
 windows_core::imp::define_interface!(
     ICoreWebView2,
     ICoreWebView2_Vtbl,
@@ -11806,6 +11806,250 @@ impl ICoreWebView2CookieManager_Vtbl {
     }
 }
 impl windows_core::RuntimeName for ICoreWebView2CookieManager {}
+windows_core::imp::define_interface!(
+    ICoreWebView2CrashReport,
+    ICoreWebView2CrashReport_Vtbl,
+    0x74128fe8_5080_5f46_941d_fb747b0bcd62
+);
+windows_core::imp::interface_hierarchy!(ICoreWebView2CrashReport, windows_core::IUnknown);
+impl ICoreWebView2CrashReport {
+    pub unsafe fn BucketId(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()> {
+        unsafe {
+            (windows_core::Interface::vtable(self).BucketId)(
+                windows_core::Interface::as_raw(self),
+                value as _,
+            )
+            .ok()
+        }
+    }
+    pub unsafe fn CrashReportId(
+        &self,
+        value: *mut windows_core::PWSTR,
+    ) -> windows_core::Result<()> {
+        unsafe {
+            (windows_core::Interface::vtable(self).CrashReportId)(
+                windows_core::Interface::as_raw(self),
+                value as _,
+            )
+            .ok()
+        }
+    }
+    pub unsafe fn ExceptionCode(&self, value: *mut u32) -> windows_core::Result<()> {
+        unsafe {
+            (windows_core::Interface::vtable(self).ExceptionCode)(
+                windows_core::Interface::as_raw(self),
+                value as _,
+            )
+            .ok()
+        }
+    }
+    pub unsafe fn FaultOffset(&self, value: *mut u64) -> windows_core::Result<()> {
+        unsafe {
+            (windows_core::Interface::vtable(self).FaultOffset)(
+                windows_core::Interface::as_raw(self),
+                value as _,
+            )
+            .ok()
+        }
+    }
+    pub unsafe fn FaultingModuleName(
+        &self,
+        value: *mut windows_core::PWSTR,
+    ) -> windows_core::Result<()> {
+        unsafe {
+            (windows_core::Interface::vtable(self).FaultingModuleName)(
+                windows_core::Interface::as_raw(self),
+                value as _,
+            )
+            .ok()
+        }
+    }
+    pub unsafe fn FaultingModuleVersion(
+        &self,
+        value: *mut windows_core::PWSTR,
+    ) -> windows_core::Result<()> {
+        unsafe {
+            (windows_core::Interface::vtable(self).FaultingModuleVersion)(
+                windows_core::Interface::as_raw(self),
+                value as _,
+            )
+            .ok()
+        }
+    }
+    pub unsafe fn ReportTime(&self, value: *mut u64) -> windows_core::Result<()> {
+        unsafe {
+            (windows_core::Interface::vtable(self).ReportTime)(
+                windows_core::Interface::as_raw(self),
+                value as _,
+            )
+            .ok()
+        }
+    }
+}
+#[repr(C)]
+#[doc(hidden)]
+pub struct ICoreWebView2CrashReport_Vtbl {
+    pub base__: windows_core::IUnknown_Vtbl,
+    pub BucketId: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        *mut windows_core::PWSTR,
+    ) -> windows_core::HRESULT,
+    pub CrashReportId: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        *mut windows_core::PWSTR,
+    ) -> windows_core::HRESULT,
+    pub ExceptionCode:
+        unsafe extern "system" fn(*mut core::ffi::c_void, *mut u32) -> windows_core::HRESULT,
+    pub FaultOffset:
+        unsafe extern "system" fn(*mut core::ffi::c_void, *mut u64) -> windows_core::HRESULT,
+    pub FaultingModuleName: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        *mut windows_core::PWSTR,
+    ) -> windows_core::HRESULT,
+    pub FaultingModuleVersion: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        *mut windows_core::PWSTR,
+    ) -> windows_core::HRESULT,
+    pub ReportTime:
+        unsafe extern "system" fn(*mut core::ffi::c_void, *mut u64) -> windows_core::HRESULT,
+}
+pub trait ICoreWebView2CrashReport_Impl: windows_core::IUnknownImpl {
+    fn BucketId(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()>;
+    fn CrashReportId(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()>;
+    fn ExceptionCode(&self, value: *mut u32) -> windows_core::Result<()>;
+    fn FaultOffset(&self, value: *mut u64) -> windows_core::Result<()>;
+    fn FaultingModuleName(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()>;
+    fn FaultingModuleVersion(&self, value: *mut windows_core::PWSTR) -> windows_core::Result<()>;
+    fn ReportTime(&self, value: *mut u64) -> windows_core::Result<()>;
+}
+impl ICoreWebView2CrashReport_Vtbl {
+    pub const fn new<Identity: ICoreWebView2CrashReport_Impl, const OFFSET: isize>() -> Self {
+        unsafe extern "system" fn BucketId<
+            Identity: ICoreWebView2CrashReport_Impl,
+            const OFFSET: isize,
+        >(
+            this: *mut core::ffi::c_void,
+            value: *mut windows_core::PWSTR,
+        ) -> windows_core::HRESULT {
+            unsafe {
+                let this: &Identity =
+                    &*((this as *const *const ()).offset(OFFSET) as *const Identity);
+                ICoreWebView2CrashReport_Impl::BucketId(this, core::mem::transmute_copy(&value))
+                    .into()
+            }
+        }
+        unsafe extern "system" fn CrashReportId<
+            Identity: ICoreWebView2CrashReport_Impl,
+            const OFFSET: isize,
+        >(
+            this: *mut core::ffi::c_void,
+            value: *mut windows_core::PWSTR,
+        ) -> windows_core::HRESULT {
+            unsafe {
+                let this: &Identity =
+                    &*((this as *const *const ()).offset(OFFSET) as *const Identity);
+                ICoreWebView2CrashReport_Impl::CrashReportId(
+                    this,
+                    core::mem::transmute_copy(&value),
+                )
+                .into()
+            }
+        }
+        unsafe extern "system" fn ExceptionCode<
+            Identity: ICoreWebView2CrashReport_Impl,
+            const OFFSET: isize,
+        >(
+            this: *mut core::ffi::c_void,
+            value: *mut u32,
+        ) -> windows_core::HRESULT {
+            unsafe {
+                let this: &Identity =
+                    &*((this as *const *const ()).offset(OFFSET) as *const Identity);
+                ICoreWebView2CrashReport_Impl::ExceptionCode(
+                    this,
+                    core::mem::transmute_copy(&value),
+                )
+                .into()
+            }
+        }
+        unsafe extern "system" fn FaultOffset<
+            Identity: ICoreWebView2CrashReport_Impl,
+            const OFFSET: isize,
+        >(
+            this: *mut core::ffi::c_void,
+            value: *mut u64,
+        ) -> windows_core::HRESULT {
+            unsafe {
+                let this: &Identity =
+                    &*((this as *const *const ()).offset(OFFSET) as *const Identity);
+                ICoreWebView2CrashReport_Impl::FaultOffset(this, core::mem::transmute_copy(&value))
+                    .into()
+            }
+        }
+        unsafe extern "system" fn FaultingModuleName<
+            Identity: ICoreWebView2CrashReport_Impl,
+            const OFFSET: isize,
+        >(
+            this: *mut core::ffi::c_void,
+            value: *mut windows_core::PWSTR,
+        ) -> windows_core::HRESULT {
+            unsafe {
+                let this: &Identity =
+                    &*((this as *const *const ()).offset(OFFSET) as *const Identity);
+                ICoreWebView2CrashReport_Impl::FaultingModuleName(
+                    this,
+                    core::mem::transmute_copy(&value),
+                )
+                .into()
+            }
+        }
+        unsafe extern "system" fn FaultingModuleVersion<
+            Identity: ICoreWebView2CrashReport_Impl,
+            const OFFSET: isize,
+        >(
+            this: *mut core::ffi::c_void,
+            value: *mut windows_core::PWSTR,
+        ) -> windows_core::HRESULT {
+            unsafe {
+                let this: &Identity =
+                    &*((this as *const *const ()).offset(OFFSET) as *const Identity);
+                ICoreWebView2CrashReport_Impl::FaultingModuleVersion(
+                    this,
+                    core::mem::transmute_copy(&value),
+                )
+                .into()
+            }
+        }
+        unsafe extern "system" fn ReportTime<
+            Identity: ICoreWebView2CrashReport_Impl,
+            const OFFSET: isize,
+        >(
+            this: *mut core::ffi::c_void,
+            value: *mut u64,
+        ) -> windows_core::HRESULT {
+            unsafe {
+                let this: &Identity =
+                    &*((this as *const *const ()).offset(OFFSET) as *const Identity);
+                ICoreWebView2CrashReport_Impl::ReportTime(this, core::mem::transmute_copy(&value))
+                    .into()
+            }
+        }
+        Self {
+            base__: windows_core::IUnknown_Vtbl::new::<Identity, OFFSET>(),
+            BucketId: BucketId::<Identity, OFFSET>,
+            CrashReportId: CrashReportId::<Identity, OFFSET>,
+            ExceptionCode: ExceptionCode::<Identity, OFFSET>,
+            FaultOffset: FaultOffset::<Identity, OFFSET>,
+            FaultingModuleName: FaultingModuleName::<Identity, OFFSET>,
+            FaultingModuleVersion: FaultingModuleVersion::<Identity, OFFSET>,
+            ReportTime: ReportTime::<Identity, OFFSET>,
+        }
+    }
+    pub fn matches(iid: &windows_core::GUID) -> bool {
+        iid == &<ICoreWebView2CrashReport as windows_core::Interface>::IID
+    }
+}
+impl windows_core::RuntimeName for ICoreWebView2CrashReport {}
 windows_core::imp::define_interface!(
     ICoreWebView2CreateCoreWebView2CompositionControllerCompletedHandler,
     ICoreWebView2CreateCoreWebView2CompositionControllerCompletedHandler_Vtbl,
@@ -32333,6 +32577,85 @@ impl ICoreWebView2ProcessFailedEventArgs3_Vtbl {
     }
 }
 impl windows_core::RuntimeName for ICoreWebView2ProcessFailedEventArgs3 {}
+windows_core::imp::define_interface!(
+    ICoreWebView2ProcessFailedEventArgs4,
+    ICoreWebView2ProcessFailedEventArgs4_Vtbl,
+    0xe00e3c7f_d6d3_5e64_b7ab_581b6316b227
+);
+impl core::ops::Deref for ICoreWebView2ProcessFailedEventArgs4 {
+    type Target = ICoreWebView2ProcessFailedEventArgs3;
+    fn deref(&self) -> &Self::Target {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+windows_core::imp::interface_hierarchy!(
+    ICoreWebView2ProcessFailedEventArgs4,
+    windows_core::IUnknown,
+    ICoreWebView2ProcessFailedEventArgs,
+    ICoreWebView2ProcessFailedEventArgs2,
+    ICoreWebView2ProcessFailedEventArgs3
+);
+impl ICoreWebView2ProcessFailedEventArgs4 {
+    pub unsafe fn CrashReport(&self) -> windows_core::Result<ICoreWebView2CrashReport> {
+        unsafe {
+            let mut result__ = core::mem::zeroed();
+            (windows_core::Interface::vtable(self).CrashReport)(
+                windows_core::Interface::as_raw(self),
+                &mut result__,
+            )
+            .and_then(|| windows_core::Type::from_abi(result__))
+        }
+    }
+}
+#[repr(C)]
+#[doc(hidden)]
+pub struct ICoreWebView2ProcessFailedEventArgs4_Vtbl {
+    pub base__: ICoreWebView2ProcessFailedEventArgs3_Vtbl,
+    pub CrashReport: unsafe extern "system" fn(
+        *mut core::ffi::c_void,
+        *mut *mut core::ffi::c_void,
+    ) -> windows_core::HRESULT,
+}
+pub trait ICoreWebView2ProcessFailedEventArgs4_Impl:
+    ICoreWebView2ProcessFailedEventArgs3_Impl
+{
+    fn CrashReport(&self) -> windows_core::Result<ICoreWebView2CrashReport>;
+}
+impl ICoreWebView2ProcessFailedEventArgs4_Vtbl {
+    pub const fn new<Identity: ICoreWebView2ProcessFailedEventArgs4_Impl, const OFFSET: isize>(
+    ) -> Self {
+        unsafe extern "system" fn CrashReport<
+            Identity: ICoreWebView2ProcessFailedEventArgs4_Impl,
+            const OFFSET: isize,
+        >(
+            this: *mut core::ffi::c_void,
+            value: *mut *mut core::ffi::c_void,
+        ) -> windows_core::HRESULT {
+            unsafe {
+                let this: &Identity =
+                    &*((this as *const *const ()).offset(OFFSET) as *const Identity);
+                match ICoreWebView2ProcessFailedEventArgs4_Impl::CrashReport(this) {
+                    Ok(ok__) => {
+                        value.write(core::mem::transmute(ok__));
+                        windows_core::HRESULT(0)
+                    }
+                    Err(err) => err.into(),
+                }
+            }
+        }
+        Self {
+            base__: ICoreWebView2ProcessFailedEventArgs3_Vtbl::new::<Identity, OFFSET>(),
+            CrashReport: CrashReport::<Identity, OFFSET>,
+        }
+    }
+    pub fn matches(iid: &windows_core::GUID) -> bool {
+        iid == &<ICoreWebView2ProcessFailedEventArgs4 as windows_core::Interface>::IID
+            || iid == &<ICoreWebView2ProcessFailedEventArgs as windows_core::Interface>::IID
+            || iid == &<ICoreWebView2ProcessFailedEventArgs2 as windows_core::Interface>::IID
+            || iid == &<ICoreWebView2ProcessFailedEventArgs3 as windows_core::Interface>::IID
+    }
+}
+impl windows_core::RuntimeName for ICoreWebView2ProcessFailedEventArgs4 {}
 windows_core::imp::define_interface!(
     ICoreWebView2ProcessFailedEventHandler,
     ICoreWebView2ProcessFailedEventHandler_Vtbl,
